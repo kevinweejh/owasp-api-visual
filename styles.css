@@ -170,6 +170,31 @@ html[data-disclosure-dismissed] .disclosure-banner { display: none; }
 
 .header-inner { max-width: var(--max-width); margin: 0 auto; }
 
+/* Muted back link, top-left of the existing header (mirrors the theme toggle). */
+.projects-back {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+.projects-back:hover { color: var(--text); text-decoration: underline; }
+.projects-back:focus-visible {
+  color: var(--text);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .theme-toggle {
   position: absolute;
   top: 16px;
@@ -1155,7 +1180,7 @@ html[data-disclosure-dismissed] .disclosure-banner { display: none; }
 
 /* --- GLOSSARY PRINT (browser "Print to PDF" gives a clean reference sheet) --- */
 @media print {
-  .disclosure-banner, .theme-toggle, .vuln-nav, .site-footer, .glossary-toolbar, .glossary-back, .skip-link {
+  .disclosure-banner, .theme-toggle, .projects-back, .vuln-nav, .site-footer, .glossary-toolbar, .glossary-back, .skip-link {
     display: none !important;
   }
   .glossary-entry.term-hidden { display: block !important; }
